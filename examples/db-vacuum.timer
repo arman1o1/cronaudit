@@ -1,0 +1,8 @@
+[Unit]
+Description=Nightly PostgreSQL vacuum
+
+[Timer]
+OnCalendar=*-*-* 00:00:00 UTC
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,17 @@
+# Sample fleet crontab demonstrating common silent cron failure modes
+CRON_TZ=America/New_York
+
+# Nightly invoice sweep (skipped on DST spring-forward!)
+30 2 * * * /usr/local/bin/invoice-sweep.sh >/dev/null 2>&1
+
+# Billing reconciliation (runs twice on DST fall-back!)
+30 1 * * * /usr/local/bin/reconcile.sh
+
+# Supposed to run Friday the 13th (actually runs every 13th OR every Friday!)
+0 9 13 * 5 /usr/local/bin/compliance-report.sh
+
+# High-frequency sync without flock
+* * * * * /usr/local/bin/sync-cache.sh
+
+# Midnight thundering herd contributor
+0 0 * * * /usr/local/bin/daily-rollup.sh

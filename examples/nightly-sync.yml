@@ -1,0 +1,10 @@
+name: Nightly Warehouse Sync
+on:
+  schedule:
+    - cron: '0 0 * * *'
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - run: echo "sync"
